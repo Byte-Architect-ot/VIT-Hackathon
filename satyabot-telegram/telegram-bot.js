@@ -55,32 +55,32 @@ function isGreeting(text) {
   );
 }
 
-function calculateCredibilityScore(result, metadata = {}) {
-  let baseScore = result.confidence_score || 50;
+// function calculateCredibilityScore(result, metadata = {}) {
+//   let baseScore = result.confidence_score || 50;
 
-  if (result.source === 'verified_dataset') {
-    baseScore = Math.min(baseScore + 15, 100);
-  }
+//   if (result.source === 'verified_dataset') {
+//     baseScore = Math.min(baseScore + 15, 100);
+//   }
 
-  if (result.cached) {
-    baseScore = Math.min(baseScore + 10, 100);
-  }
+//   if (result.cached) {
+//     baseScore = Math.min(baseScore + 10, 100);
+//   }
 
-  if (metadata.ocrConfidence !== null && metadata.ocrConfidence !== undefined) {
-    if (metadata.ocrConfidence < 70) {
-      baseScore = Math.max(baseScore - 10, 0);
-    }
-  }
+//   if (metadata.ocrConfidence !== null && metadata.ocrConfidence !== undefined) {
+//     if (metadata.ocrConfidence < 70) {
+//       baseScore = Math.max(baseScore - 10, 0);
+//     }
+//   }
 
-    return Math.round(baseScore);
-}
+//     return Math.round(baseScore);
+// }
 
-function getCredibilityLevel(score) {
-  if (score >= CREDIBILITY_LEVELS.HIGH) return 'High';
-  if (score >= CREDIBILITY_LEVELS.MEDIUM) return 'Medium';
-  if (score >= CREDIBILITY_LEVELS.LOW) return 'Low';
-  return 'Very Low';
-}
+// function getCredibilityLevel(score) {
+//   if (score >= CREDIBILITY_LEVELS.HIGH) return 'High';
+//   if (score >= CREDIBILITY_LEVELS.MEDIUM) return 'Medium';
+//   if (score >= CREDIBILITY_LEVELS.LOW) return 'Low';
+//   return 'Very Low';
+// }
 
 function formatResponse(result, metadata = {}) {
   if (!result || !result.status) {
